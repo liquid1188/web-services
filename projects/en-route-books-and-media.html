@@ -33,6 +33,13 @@
 </script>
 <style>
 .case-video-h{margin:0 0 1.2rem}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.ba-tabs button{font:600 .95rem/1 var(--ui,inherit);padding:.65rem 1rem;min-height:44px;border-radius:999px;border:1px solid var(--line,#d8d3c7);background:transparent;color:inherit;cursor:pointer}
+.ba-tabs button[aria-selected="true"]{background:var(--petrol,#264a41);border-color:var(--petrol,#264a41);color:#fff}
+.ba-tabs button:focus-visible{outline:3px solid var(--brass-d,#8a6a1c);outline-offset:2px}
+.ba-set .shot[hidden]{display:none}
+.case-video-sub{margin:2.2rem 0 1rem}
+
 .case-video{margin:0;border-radius:14px;overflow:hidden;background:#0d1620;box-shadow:0 30px 60px -30px rgba(10,20,30,.5)}
 .case-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1620}
 @media (max-width:700px){.case-video{max-width:420px;margin:0 auto}.case-video video{aspect-ratio:9/16}}
@@ -106,6 +113,47 @@
   <section class="sec">
     <div class="wrap">
       <h2 class="case-video-h">Before and after</h2>
+      <div class="ba-set" data-ba-set>
+        <div class="ba-tabs" role="tablist" aria-label="Choose a page to compare"><button type="button" role="tab" id="bat-home" aria-controls="ba-home" aria-selected="true">Homepage</button><button type="button" role="tab" id="bat-book" aria-controls="ba-book" aria-selected="false" tabindex="-1">A book page</button><button type="button" role="tab" id="bat-author" aria-controls="ba-author" aria-selected="false" tabindex="-1">An author page</button><button type="button" role="tab" id="bat-category" aria-controls="ba-category" aria-selected="false" tabindex="-1">A subject page</button></div>
+        <div class="shot" data-ba id="ba-home" role="tabpanel" aria-labelledby="bat-home" style="--p:50%">
+          <div class="ba-stage">
+            <img src="screenshots/enroute-home-after.webp" alt="Homepage, the new En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async">
+            <div class="ba-before"><img src="screenshots/enroute-home-before.webp" alt="Homepage, the previous En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async"></div>
+            <span class="ba-tag ba-tag-b" aria-hidden="true">Before</span><span class="ba-tag ba-tag-a" aria-hidden="true">After</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the previous and new versions of homepage. Use the arrow keys or drag.">
+          </div>
+        </div>
+        <div class="shot" data-ba id="ba-book" role="tabpanel" aria-labelledby="bat-book" style="--p:50%" hidden>
+          <div class="ba-stage">
+            <img src="screenshots/enroute-book-after.webp" alt="A book page, the new En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async">
+            <div class="ba-before"><img src="screenshots/enroute-book-before.webp" alt="A book page, the previous En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async"></div>
+            <span class="ba-tag ba-tag-b" aria-hidden="true">Before</span><span class="ba-tag ba-tag-a" aria-hidden="true">After</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the previous and new versions of a book page. Use the arrow keys or drag.">
+          </div>
+        </div>
+        <div class="shot" data-ba id="ba-author" role="tabpanel" aria-labelledby="bat-author" style="--p:50%" hidden>
+          <div class="ba-stage">
+            <img src="screenshots/enroute-author-after.webp" alt="An author page, the new En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async">
+            <div class="ba-before"><img src="screenshots/enroute-author-before.webp" alt="An author page, the previous En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async"></div>
+            <span class="ba-tag ba-tag-b" aria-hidden="true">Before</span><span class="ba-tag ba-tag-a" aria-hidden="true">After</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the previous and new versions of an author page. Use the arrow keys or drag.">
+          </div>
+        </div>
+        <div class="shot" data-ba id="ba-category" role="tabpanel" aria-labelledby="bat-category" style="--p:50%" hidden>
+          <div class="ba-stage">
+            <img src="screenshots/enroute-category-after.webp" alt="A subject page, the new En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async">
+            <div class="ba-before"><img src="screenshots/enroute-category-before.webp" alt="A subject page, the previous En Route Books and Media website" width="2880" height="1920" loading="lazy" decoding="async"></div>
+            <span class="ba-tag ba-tag-b" aria-hidden="true">Before</span><span class="ba-tag ba-tag-a" aria-hidden="true">After</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the previous and new versions of a subject page. Use the arrow keys or drag.">
+          </div>
+        </div>
+      </div>
+      <p class="ba-help">Drag the handle, or use the arrow keys, to compare the previous website with the new one.</p>
+      <h3 class="case-video-sub">Watch the full comparison</h3>
       <figure class="case-video">
         <video controls playsinline preload="none" poster="reel/enroute/before-after.webp" data-tall-poster="reel/enroute/before-after-vertical.webp" width="1920" height="1080">
           <source src="reel/enroute/before-after-vertical.mp4" type="video/mp4" media="(max-width: 700px)">
@@ -192,6 +240,8 @@ document.addEventListener('click',function(e){if(!e.target.closest('.has-sub'))s
 s.parentNode.addEventListener('focusout',function(e){if(!s.parentNode.contains(e.relatedTarget))sub(false)});
 })();</script>
 <script>if(/(^|\.)lickitysplitweb\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-KPPCZHKHC2');window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-KPPCZHKHC2';document.head.appendChild(s)},2500)})}</script>
+<script>(function(){var els=document.querySelectorAll('[data-ba]');if(!els.length)return;var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;els.forEach(function(el){var r=el.querySelector('.ba-range'),touched=false;function set(v){el.style.setProperty('--p',v+'%')}r.addEventListener('input',function(){touched=true;set(r.value)});if(still||!('IntersectionObserver' in window))return;set(100);r.value=100;var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=null;function step(t){if(touched)return;if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3),v=100-50*e;set(v);r.value=Math.round(v);if(k<1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},350)},{threshold:.55});io.observe(el)})})();</script>
+<script>(function(){document.querySelectorAll('[data-ba-set]').forEach(function(set){var tabs=[].slice.call(set.querySelectorAll('[role=tab]'));function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)})})})})();</script>
 <!-- View desktop version toggle (Lickity Split) -->
 <script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('footer');(f||document.body).appendChild(a)})();</script>
 </body>
