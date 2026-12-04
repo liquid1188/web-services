@@ -133,7 +133,7 @@ def pricing():
       </div>
       <h3 style="margin-bottom:1.2rem">One-time edits</h3>
       <div class="plan-list">
-        <div class="col"><h3>Quick Fix</h3><p class="price-tag">$25</p><p>One small change, such as replacing a photograph, updating a date, or changing a short passage.</p></div>
+        <div class="col"><h3>Quick Fix</h3><p class="price-tag">$25</p><p>One small round of edits, such as replacing a photograph, updating a date, or changing a short passage.</p></div>
         <div class="col"><h3>Edit Session</h3><p class="price-tag">$75</p><p>A collection of routine changes handled together, generally requiring up to one hour of work.</p></div>
         <div class="col"><h3>Larger Revision Session</h3><p class="price-tag">$150</p><p>A larger collection of routine updates or minor layout revisions, generally requiring up to three hours.</p><p>Includes an optional phone call first, so you can give me more context.</p></div>
       </div>
